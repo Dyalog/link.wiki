@@ -15,11 +15,17 @@
 
 ​              Watching a dir is currently only supported under Microsoft Windows
 
-- **codeExtensions**    File extensions considered to be APL source code
+- **codeExtensions**    File extensions considered to be APL source code. 
+
+              Note that **customExtensions** can add to this list if **beforeRead** and
+              **beforeWrite** are used to add handlers for custom file formats.
 
   - default is `'aplf' 'aplo' 'apln' 'aplc' 'apli' 'dyalog' 'apl' 'mipage'`
 
-- **flatten**  (default off) Loads everything into ns without creating sub-namespaces (default=off)
+- **flatten**  (default off) Loads everything into ns without creating sub-namespaces (default=off).
+
+              If Link is to be able to manage new names when flatten is set, the **beforeWrite**
+              setting should be used to specify a function which will determine where to store new code.
 
 - **caseCode** (default off) filename followed by octal encoding of reverse per-letter case
 
