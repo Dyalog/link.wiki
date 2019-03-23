@@ -65,6 +65,9 @@
     - `0` Don't proceed. All done; don't do anything
     - `1` Do proceed as you do normally do
     - If item name request: `'ns.itemname'`
+- **customExtensions**    Additional extensions handled by beforeRead & beforeWrite functions
+
+  - default is `''` - no custom extensions supported
 
 #### Result
 
