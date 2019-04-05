@@ -3,12 +3,12 @@ Normally, Link takes care of naming files for you. If case codes is on (default 
 ### What is a "case code"?
 A reverse binary indication of the letter cases in the main part of the name, encoded in octal. For example
 
-    HelloWorld    ⍝ has the uppercase indication
-    1000010000    ⍝ which when reversed is
-    0000100001    ⍝ which is binary for
-               33 ⍝ which in octal is
-               41 ⍝ so the full name including case code is
-    HelloWorld-41
+`HelloWorld` has the uppercase indication  
+`1000010000` which when reversed is  
+`0000100001` which is binary for  
+<code>           33<sub>10</sub></code> which in octal is  
+<code>           41<sub>8</sub></code> so the full name including case code is  
+`HelloWorld-41`
 
 #### Arguments
 
