@@ -5,27 +5,21 @@
 
 #### Options
 
-- **source**	{     ns|dir|**both**}
+- **source**	{ns|dir|**both**}  
+  > Whether to consider the ns or dir as the source (both will synchronise)  
+  > Defaults to "both" except when linking `#`, when it must be specified  
+  > Note: "both" will first copy from ns to dir, and then the other way
 
-​              Whether to consider the ns or dir as the source (both will synchronise)
-​              Defaults to "both" except when linking #, when it must be specified
-​              NB: "both" will first copy from ns to dir, and then the other way
+- **watch**	{none|ns|dir|**both**} (after initial copying, default=both where supported, else ns)  
+  > Watching a "dir" (or "both") is currently only supported under Microsoft Windows, but cross-platform support is planned
 
-- **watch**	{none|ns|dir|**both**} (after initial copying, default=both where supported, else ns)
-
-​              Watching a dir is currently only supported under Microsoft Windows
-
-- **codeExtensions**    File extensions considered to be APL source code. 
-
-              Note that customExtensions can add to this list if beforeRead and
-              beforeWrite are used to add handlers for custom file formats.
+- **codeExtensions**    File extensions considered to be APL source code.  
+  > Note that **customExtensions** can add to this list if **beforeRead** and **beforeWrite** are used to add handlers for custom file formats.
 
   - default is `'aplf' 'aplo' 'apln' 'aplc' 'apli' 'dyalog' 'apl' 'mipage'`
 
-- **flatten**  (default off) Loads everything into ns without creating sub-namespaces (default=off).
-
-              If Link is to be able to manage new names when flatten is set, the beforeWrite
-              setting should be used to specify a function which will determine where to store new code.
+- **flatten**  (default off) Loads everything into ns without creating sub-namespaces.  
+  > If Link is to be able to manage new names when **flatten** is set, the **beforeWrite** setting should be used to specify a function which will determine where to store new code.
 
 - **caseCode** (default off) filename followed by octal encoding of reverse per-letter case
 
