@@ -2,10 +2,10 @@ This function allows you to add an item to the link, creating the appropriate re
 
 #### Arguments
 
-- items
+- item name(s)
 
 #### Options
 
-- file.ext
+- filename with optional extension
 
 #### Result

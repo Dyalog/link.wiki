@@ -3,6 +3,6 @@ Normally, Link will synchronise your namespace and your directory, but if you ju
 #### Arguments
 
 - namespace
-- path
+- directory
 
 #### Result
