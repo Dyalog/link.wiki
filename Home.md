@@ -4,7 +4,7 @@ and *directories* containing source code. Functionality provided by links includ
 
 * **Keeping Source Files Up-to-date:** 
 Typically, links are configured to replicate any changes made using the Dyalog editor
-and tracer to external source files. As a result, the source files source are kept up-to-date
+and tracer to external source files. As a result, the source files are kept up-to-date
 without further action by the developer.
 
 * **Integrating External Changes into the workspace:**
@@ -33,6 +33,8 @@ which is probably the most convenient mechanism for interactive or casual use.
 The API functions in the ```⎕SE.Link``` namespace can also be called directly, which is
 recommended if you want to integrate Link into your own load / build tools, or other "devops" code.
 
-**Further Reading:**
-For more details on using Link, continue with the [Overview](Overview), 
-or proceed directly to the [API reference](API).
+The [API reference](API) lists the API functions and their arguments and options. It can also
+be used as documentation for the user commands, since each user command is a thin cover for
+an API function and takes the same arguments and options.
+
+For more information on getting started with Link, see the [Overview](Overview),

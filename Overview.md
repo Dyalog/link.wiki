@@ -1,5 +1,5 @@
 As described on the [Home Page](Home), each link maps a namespace in the active workspace to a file directory. If the directory
-has sub-directories, similarly named sub-namespaces will be created. Each file within the directory structure maps to a single 
+has sub-directories, similarly named sub-namespaces will be exist in the workspace. Each file within the directory structure maps to a single 
 named item (variable, function, operator, scripted namespace or class). Depending on which synchronisation options have been
 selected, Link will synchronise changes in none, one or both directions.
 
