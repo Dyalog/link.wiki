@@ -68,14 +68,14 @@
 
   > Your function will be called with a nested right argument containing the following elements:
 
-  >  1. Filename that Link expects to use
-  >  1. The source code that Link intends to write
-  >  1. The item name
-  >  1. The old name, if this write is due to a rename
-  >  1. Reference to the namespace containing the item
-  >  1. Name class of the item (with decimal fraction)
-  >  1. Reference to a namespace containing link options for the active link.
-  >  1. Boolean: Is this call a file name request? 
+    1. Filename that Link expects to use
+    1. The source code that Link intends to write
+    1. The item name
+    1. The old name, if this write is due to a rename
+    1. Reference to the namespace containing the item
+    1. Name class of the item (with decimal fraction)
+    1. Reference to a namespace containing link options for the active link.
+    1. Boolean: Is this call a file name request? 
 
   > Your callback function should return:
   >  - `0` The **beforeWrite** function has completed all necessary actions. Link should not update any files.
@@ -87,7 +87,6 @@
   > If you specify a **beforeRead** function, it will be called before Link processes a change to an extenal source file.
   > Your function will be called with the following arguments:
 
-  - Arguments
     1. Name of the file that was changed
     1. Name of the directory containing the file that was changed
     1. The namespace that Link has identified as the target, based on the directory name
