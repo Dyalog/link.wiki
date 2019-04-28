@@ -1,12 +1,12 @@
-As described on the [Home Page](Home), each link maps a namespace in the active workspace to a file directory. If the directory
+As described on the [Home](Home) page, each link maps a namespace in the active workspace to a file directory. If the directory
 has sub-directories, similarly named sub-namespaces will be exist in the workspace. Each file within the directory structure maps to a single 
 named item (variable, function, operator, scripted namespace or class). Depending on which synchronisation options have been
 selected, Link will synchronise changes in none, one or both directions.
 
 ### Creating Links
 
-Links are created using [`Link.Create`](Link.Create), or the corresponding user command `]link.create`.
-Link takes two arguments: the name of a namespace and the corresponding directory 
+Links are created using [`Link.Create`](Link.Create), or the corresponding user command `]LINK.Create`.
+Both of these take two arguments: the name of a namespace and the corresponding directory 
 that it should be linked to. So long as there is only content in either the namespace or
 the directory (or neither), existing content will be replicated on the other side of the link,
 and all available synchronisation will be enabled depending on the platform.
@@ -43,7 +43,7 @@ We can verify that the three expected files have been created:
 ### Start or Resume Work based on a Directory
 
 Once the directory exists and contains our source code, we can start work in an APL session using exactly the same
-command as we used to create the directory. This time, since the target namespace does not exist, the dirctory will
+command as we used to create the directory. This time, since the target namespace does not exist, the directory will
 be used as the source:
 
 ```apl
@@ -59,7 +59,7 @@ Linked: stats ←→ C:\tmp\stats
 
 Since bi-directional synchronisation has been set up, we are free to add content either by
 adding new source files in the directory, or using the editor inside the APL session.
-For example, we could add a Median function:
+For example, we could add a `Median` function:
 
 ```apl
       )ED stats.Median
@@ -84,7 +84,7 @@ source code for the new function.
   /tmp/stats/Mean.aplf  /tmp/stats/Median.aplf  /tmp/stats/Root.aplf  /tmp/stats/StdDev.aplf  
 ```
 
-### Changes made under program control
+### Changes made Under Program control
 
 Note that external source files are only updated when items are modified using the editor.
 Changes made under program control using assignment (`←`) or system functions 
@@ -100,9 +100,10 @@ synchronisation is not active.
 ### Current Limitations
 
 * The detection of external changes to files and directories is currently only supported under Microsoft Windows.
-* Changes made using the del editor are not currently detected.
+* The detection of external changes to files and directories is currently only supported if `source` was not set to `ns`
+* Changes made using the del editor (`∇`) are not currently detected.
 * Functions, operators and namespaces without text source (`⎕NC` of 3.3 or 4.3, 
-namely derived functions, trains and named primitives), are not supported.
+namely derived functions/operators, trains and named primitives), are not supported.
 
 ### Tips and Recommendations
 When creating a namespace for use with Link, it is recommend to use named namespaces (created using dyadic `⎕NS`)
