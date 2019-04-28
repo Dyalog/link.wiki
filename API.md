@@ -1,34 +1,48 @@
-***Link*** is normally loaded into ```⎕SE.Link``` during APL Startup. The functions in this namespace
-provide the Link API.
+***Link*** The Link API functions are normally found in ```⎕SE.Link```. All API functions take a character
+vector or vector of vectors as a right argument, and optionally a namespace containing option values on
+the left. For more details on setting options, look below the table:
 
-**Option Namespaces:** Most API functions take a primary argument on hte right which varies from function to function, and
-an ***option namespace*** on the left.
+### Link API Function reference
+
+Function                        | Arguments           | Options                  | Result 
+--------------------------------|---------------------|--------------------------|-------
+ [Add](Link.Add)           | items               | filename | 
+ [Break](Link.Break)       | namespace           | | 
+ [CaseCode](Link.CaseCode) | filename            |                                           | case-coded filename 
+ [Create](Link.Create)     | namespace directory | source watch [[and many more]](Link.Create) | 
+ [Export](Link.Export)     | namespace directory | | 
+ [Expunge](Link.Expunge)   | items               | | 
+ [Fix](Link.Fix)           | source              | larg: ns name oldname                     | 
+ [GetFileName](Link.GetFileName) | item |        |                                           | filename 
+ [GetItemName](Link.GetItemName) | filename      |                                           | itemname 
+ [Import](Link.Import)     | namespace directory | | 
+ [List](Link.List)         |    [namespace]      | | 
+ [Notify](Link.Notify)     | event filename oldfilename | | 
+ [Refresh](Link.Refresh)   | namespace           | | 
+
+### Option Namespaces
+
+API functions take a primary argument on the right which is a simple
+character vector or a vector of vectors as documented above. With the exception of [Fix](Link.Fix),
+which takes a 3-element left argument, API functions typically accept an option namespace as
+the left argument. For example, to create a link with non-default `source` and `flatten` options,
+you would write:
 
 ```apl
-options FnName arg
+      options←⎕NS ''                                    ⍝ create empty namespace
+      options.(source flatten)←'dir' 1                  ⍝ set two named options
+      options ⎕SE.Link.Create 'myapp' '/sources/myapp'  ⍝ namespace and director name on the right, options on left
 ```
-where `options` is a namespace with variables named according to the option they set, containing their corresponding values. `arg` is a simple character vector or a two element vector of character vectors, depending on the specific function.
 
 ### User commands
 
-The corresponding user commands have the general syntax
+Most, butnot all API functions have a corresponding user command, to make them a little easier to use
+interactively. These user commands all take exactly the same arguments and options as the API functions,
+specified using user command syntax. The Link.Create call above would thus be written:
 ```apl
-]LINK.CmdName arg1 [arg2] [-name[=value] ...]
+      ]LINK.Create myapp /sources/myapp -source=dir -flatten
 ```
-where `arg2`'s presence depends on the specific command, and `-name` is a flag enabling the specific option and `-name=value` sets the specific option to a specific value. The value of the two options requiring array values (`codeExtensions` and `typeExtensions`) are instead the *name* of a variable containing the need array.
-
-Function                        | Arguments           | Options or Left Argument | Result 
---------------------------------|---------------------|--------------------------|-------
- [Link.Add](Link.Add)           | items               | filename | 
- [Link.Break](Link.Break)       | namespace           | | 
- [Link.CaseCode](Link.CaseCode) | filename            |                                           | case-coded filename 
- [Link.Create](Link.Create)     | namespace directory | source watch [and many more](Link.Create) | 
- [Link.Export](Link.Export)     | namespace directory | | 
- [Link.Expunge](Link.Expunge)   | items               | | 
- [Link.Fix](Link.Fix)           | source              | larg: ns name oldname                     | 
- [Link.GetFileName](Link.GetFileName) | item |        |                                           | filename 
- [Link.GetItemName](Link.GetItemName) | filename      |                                           | itemname 
- [Link.Import](Link.Import)     | namespace directory | | 
- [Link.List](Link.List)         |    [namespace]      | | 
- [Link.Notify](Link.Notify)     | event filename oldfilename | | 
- [Link.Refresh](Link.Refresh)   | namespace           | | 
+***Specifying extensions:*** Two options require arrays identifying file extensions: `codeExtensions` and `typeExtensions`.
+For convenience, the `]Link.Create` user command accepts the *name* of a variable containing the array, 
+rather than the array values. However, in this case,
+is highly recommended to use the API function directly rather than the user command.
