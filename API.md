@@ -1,4 +1,4 @@
-***Link*** The Link API functions are normally found in ```⎕SE.Link```. All API functions take a character
+The Link API functions are normally found in ```⎕SE.Link```. All API functions take a character
 vector or vector of vectors as a right argument, and optionally a namespace containing option values on
 the left. For more details on setting options, look below the table:
 
