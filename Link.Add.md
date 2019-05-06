@@ -6,6 +6,6 @@ This function allows you to add an item to the link, creating the appropriate re
 
 #### Options
 
-- filename with optional extension
+- `filename`: custom name (optionally with extension) of file in which to store the source for the added item. Normally, Link will use the item's name as filename and select an extension based on the current options in the relevant link.
 
 #### Result
