@@ -99,7 +99,7 @@ synchronisation is not active.
 
 ### Current Limitations
 
-* The detection of external changes to files and directories is currently only supported under Microsoft Windows.
+* The detection of external changes to files and directories is currently only supported under Microsoft Windows. However, changes to a file will be reflected in the namespace if the file's item is opened in APL's editor, on all platforms.
 * The detection of external changes to files and directories is currently only supported if `source` was not set to `ns`
 * Changes made using the del editor (`∇`) are not currently detected.
 * Functions, operators and namespaces without text source (`⎕NC` of 3.3 or 4.3, 
