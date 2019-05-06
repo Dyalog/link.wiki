@@ -4,7 +4,7 @@ the left. For more details on setting options, look below the table:
 
 ### Link API Function reference
 
-Function                        | Arguments           | Options                  | Result 
+Function                        | Right Argument(s) | Options                  | Result 
 --------------------------------|---------------------|--------------------------|-------
  [Add](Link.Add)           | items               | filename | 
  [Break](Link.Break)       | namespace           | | 
