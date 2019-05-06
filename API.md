@@ -36,7 +36,7 @@ you would write:
 
 ### User commands
 
-Most, butnot all API functions have a corresponding user command, to make them a little easier to use
+Most, but not all, API functions have a corresponding user command, to make them a little easier to use
 interactively. These user commands all take exactly the same arguments and options as the API functions,
 specified using user command syntax. The Link.Create call above would thus be written:
 ```apl
