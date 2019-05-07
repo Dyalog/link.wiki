@@ -76,6 +76,7 @@
   > [6] Name class of the item (with decimal fraction)\
   > [7] Reference to a namespace containing link options for the active link.\
   > [8] Boolean: Is this call a file name request?\
+  > Note: More elements may be added in the future, so use code like `args←8↑args`\
   > \
   > Your callback function must return one of the following results:
   >
@@ -94,6 +95,7 @@
   >  [3] The namespace that Link has identified as the target, based on the directory name\
   >  [4] Reference to a namespace containing link options for the active link.\
   >  [5] Boolean: Is this call an item name request?\
+  > Note: More elements may be added in the future, so use code like `args←5↑args`\
   > \
   >Your callback function must return one of the following:
   >
