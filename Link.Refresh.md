@@ -8,7 +8,12 @@ Normally, Link will synchronise your namespace and your directory, but certain c
 
 - **source**	{     ns|dir|**both**}
 
-​              Whether to consider the ns or dir as the source (both will synchronise)
-​              Defaults to "both". NB: "both" will first copy from ns to dir, and then the other way
+   >Whether to consider the ns or dir as the source (both will synchronise)
+   >
+   >Defaults to "both".
+   >
+   > Use "ns" or "dir" when there are conflicting changes and you want one side of the link to override the other.
+   >
+   >Note, "both" will first copy from ns to dir, and then the other way
 
 #### Result
