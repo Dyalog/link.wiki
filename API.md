@@ -6,19 +6,21 @@ the left. For more details on setting options, look below the table:
 
 Function                        | Right Argument(s) | Options                  | Result 
 --------------------------------|---------------------|--------------------------|-------
- [Add](Link.Add)           | items               | filename | 
- [Break](Link.Break)       | namespace           | | 
+ [Add](Link.Add)<sup>`]`</sup>  | items               | filename | 
+ [Break](Link.Break)<sup>`]`</sup>| namespace           | | 
  [CaseCode](Link.CaseCode) | filename            |                                           | case-coded filename 
- [Create](Link.Create)     | namespace directory | source watch [[and many more]](Link.Create) | 
- [Export](Link.Export)     | namespace directory | | 
- [Expunge](Link.Expunge)   | items               | | 
+ [Create](Link.Create)<sup>`]`</sup>| namespace directory | source watch [[and many more]](Link.Create) | 
+ [Export](Link.Export)<sup>`]`</sup>| namespace directory | | 
+ [Expunge](Link.Expunge)<sup>`]`</sup>| items               | | 
  [Fix](Link.Fix)           | source              | larg: ns name oldname                     | 
- [GetFileName](Link.GetFileName) | item |        |                                           | filename 
- [GetItemName](Link.GetItemName) | filename      |                                           | itemname 
- [Import](Link.Import)     | namespace directory | | 
- [List](Link.List)         |    [namespace]      | | 
+ [GetFileName](Link.GetFileName)<sup>`]`</sup>| item |        |                                           | filename 
+ [GetItemName](Link.GetItemName)<sup>`]`</sup>| filename      |                                           | itemname 
+ [Import](Link.Import)<sup>`]`</sup>| namespace directory | | 
+ [List](Link.List)<sup>`]`</sup>|    [namespace]      | | 
  [Notify](Link.Notify)     | event filename oldfilename | | 
- [Refresh](Link.Refresh)   | namespace           | | 
+ [Refresh](Link.Refresh)<sup>`]`</sup>| namespace           | | 
+
+ <sup>`]`</sup> These functions have [user command covers](#user-commands).
 
 ### Option Namespaces
 
@@ -37,7 +39,7 @@ you would write:
 ### User commands
 
 Most, but not all, API functions have a corresponding user command, to make them a little easier to use
-interactively. These user commands all take exactly the same arguments and options as the API functions,
+interactively. The API functions with user command covers are indicated with <sup>`]`</sup> in the above table. These user commands all take exactly the same arguments and options as the API functions,
 specified using user command syntax. The Link.Create call above would thus be written:
 ```apl
       ]LINK.Create myapp /sources/myapp -source=dir -flatten
