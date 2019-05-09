@@ -1,4 +1,4 @@
-This allows easy querying of the filename wherein the source of the given APL item is stored.
+Returns the name of the file containing the source of the given APL item is stored.  See also [GetItemName](Link.GetItemName).
 
 #### Arguments
 
@@ -6,4 +6,4 @@ This allows easy querying of the filename wherein the source of the given APL it
 
 #### Result
 
-- associated file name
+- associated file name (or the empty vector if the item is not linked)

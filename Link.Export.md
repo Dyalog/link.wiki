@@ -1,4 +1,5 @@
-Normally, Link will synchronise your namespace and your directory, but if you just want to do a one-off save of a namespace to directory, use this function. This does not create a link, so any subsequent changes to the namespace of the directory are ignored.
+This function takes the same arguments as [Create](Link.Create) but saves the contents of a namespace to directory without
+creating a Link.
 
 #### Arguments
 

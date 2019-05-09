@@ -8,17 +8,17 @@ selected, Link will synchronise changes in none, one or both directions.
 Links are created using [`Link.Create`](Link.Create), or the corresponding user command `]LINK.Create`.
 Both of these take two arguments: the name of a namespace and the corresponding directory 
 that it should be linked to. So long as there is only content in either the namespace or
-the directory (or neither), existing content will be replicated on the other side of the link,
+the directory (or neither), pre-existing content will be replicated on the other side of the link,
 and all available synchronisation will be enabled depending on the platform.
 
 If both the namspace and the directory have pre-existing content, the `source` option 
-must be specified as one of `ns`, `dir`, or `none`, and content will be copied in one direction,
+*must* be specified as one of `ns`, `dir`, or `none`, and content will be copied in one direction,
 potentially overwriting any content on the other side. Use this with caution!
 
 ### Create a Directory from a Namespace
 
 To get started, we will create a namespace and populate it with three defined functions in order to 
-have something to work with. In this example, the functions are created under program control; in reality
+have something to work with. In this example, the functions are created under program control; under normal use
 the functions would probably be created using the editor:
 ```apl
       'stats' ⎕NS ⍬
@@ -43,8 +43,9 @@ We can verify that the three expected files have been created:
 ### Start or Resume Work based on a Directory
 
 Once the directory exists and contains our source code, we can start work in an APL session using exactly the same
-command as we used to create the directory. This time, since the target namespace does not exist, the directory will
-be used as the source:
+command as we used to create the directory. This time (so long
+as the target namespace does not exist in the active
+workspace), the directory is used as the source:
 
 ```apl
       )CLEAR
@@ -83,6 +84,10 @@ source code for the new function.
       ls '/tmp/stats/*'
   /tmp/stats/Mean.aplf  /tmp/stats/Median.aplf  /tmp/stats/Root.aplf  /tmp/stats/StdDev.aplf  
 ```
+
+If full synchronisation is not enabled,
+[`Link.Refresh`](Link.Refresh) can be used to re-synchronise
+the namespace and directory.
 
 ### Changes made Under Program control
 

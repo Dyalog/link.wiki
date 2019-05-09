@@ -1,4 +1,8 @@
-This function is used to bring an external change into the active workspace, even though synchronisation is not active. This is for example needed after pulling/updating a repository on other operating systems than Windows, since **watch=both** is not supported there yet. `Notify` tells the Link system that an external file has changed
+When synchonisation is active, Link will call Notify each time it detects a change to a linked source file. 
+If synchronisation is not enabled, you can use this function to bring an external change into the active workspace, to notify
+the link system that an external file has changed.
+
+Note: The [Refresh](Link.refresh) function can be used to synchronise all extant changes between a linked directory and namespace.
 
 #### Arguments
 
@@ -14,3 +18,4 @@ This function is used to bring an external change into the active workspace, eve
    > can be omitted for all but a **rename** event
 
 #### Result
+> An empty vector

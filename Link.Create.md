@@ -6,14 +6,15 @@
 
 #### Result
 
-- A matrix of messages if linking was successful, else a vector containing an error message.
+- If linking was successful, a matrix of messages, else a vector containing an error message.
 
 #### Common Options
 
 - **flatten** (default off) Do not create sub-namespaces
   > **flatten** will load all items into the root of the linked namespace, without creating any sub-namespaces,
   > even if the source code is arranged into sub-directories. This is typically used for old applications
-  > which are in the process of being divided into modules.
+  > which have been divided into source modules, but still need
+  > all code to be loaded into a single namespace.
   >
   > Note that if **flatten** is set, new items need special treatment:
   > - If a function or operator is renamed in the editor, the new item will be placed in the
@@ -52,6 +53,7 @@
   > - The namespace is `#`
   > - Both sides are non-empty
   > - The `flatten` option is set
+
   > Note: "both" will first copy from ns to dir, and then the other way
 
  - **watch**	{none|ns|dir|**both**} 
@@ -68,15 +70,15 @@
   >
   > Your function will be called with a nested right argument containing the following elements:
   >
-  > [1] Filename that Link expects to use\
-  > [2] The source code that Link intends to write\
+  > [1] Filename that Link intends to use\
+  > [2] The source code that Link intends to write to file\
   > [3] The item name\
   > [4] The old name, if this write is due to a rename\
   > [5] Reference to the namespace containing the item\
   > [6] Name class of the item (with decimal fraction)\
   > [7] Reference to a namespace containing link options for the active link.\
   > [8] Boolean: Is this call a file name request?\
-  > Note: More elements may be added in the future, so use code like `args←8↑args`\
+  > Note: Do not assume a specific length, more elements may be added in the future.\
   > \
   > Your callback function must return one of the following results:
   >
@@ -94,22 +96,21 @@
   >  [2] Name of the directory containing the file that was changed\
   >  [3] The namespace that Link has identified as the target, based on the directory name\
   >  [4] Reference to a namespace containing link options for the active link.\
-  >  [5] Boolean: Is this call an item name request?\
-  > Note: More elements may be added in the future, so use code like `args←5↑args`\
+  >  [5] Currently Unused.\
+  > Note: Do not assume a specific length, more elements may be added in the future.\
   > \
   >Your callback function must return one of the following:
   >
-  >  - `0` The **beforeWrite** function has completed all necessary actions. Link should not update any files.
-  >  - `1` The **beforeWrite** function wishes to "pass" on this write: Link should proceed as planned.
-  > _**However**_, if `args[5]=1` then the call was an item name request and the callback function must return the item name to use.
+  >  - `0` The **beforeRead** function has completed all necessary actions. Link should not update the workspace.
+  >  - `1` The **beforeRead** function wishes to "pass" on this write: Link should proceed as planned.
 
-- **codeExtensions** File extensions that are expected to contain APL code
-  > When reacting to changes in a watching a directory the system will attempt to bring code
-  > into the active workspace if the changed file has one of the listed extensions.
+- **codeExtensions** File extensions that are expected to contain source code
+  > When reacting to changes in a watched directory, Link will only process files
+  > if the changed file has one of the listed extensions.
   > 
   > The default is `'aplf' 'aplo' 'apln' 'aplc' 'apli' 'dyalog' 'apl' 'mipage'`
   >
-  > Note that **customExtensions** can add to this list if **beforeRead** and **beforeWrite** are used to add handlers for custom file formats.
+  > See **customExtensions** and **typeExtensions** for more information.
 
 - **customExtensions** Specifies additional file extensions handled by **beforeRead** functions
   > If you have specified a **beforeRead** handler function, and your code
@@ -120,12 +121,15 @@
   > default is `''` - no custom extensions
 
 - **typeExtensions** Specify the file extensions to use for each name class
-  > The **typeExtensions** table is a two-column matrix with numeric name class numbers in the first column
-  > and corresponding file extensions in the second column, specifying the file extension that should be used
-  > when creating a new file to store the source code for an item of a specific class.
+  > The **typeExtensions** table specifies the default extension
+  > that should be used when creating a new file to contain the
+  > source for an item of a given type. 
+  
+  > **typeExtensions** is a two-column matrix with numeric name class numbers in the first column
+  > and corresponding file extensions in the second column.
   >
   > Note that the **forceExtensions**
-  > switch can be used to correct all extensions on existing files when a link is created.
+  > switch can be used to correct all extensions on pre-existing files when a link is created.
   >
   > The default is:
   >

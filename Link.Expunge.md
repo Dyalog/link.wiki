@@ -1,4 +1,7 @@
-This function allows you to remove an item from the link, removing its representation in the linked directory. Use this function instead of `⎕EX` or `)ERASE` to maintain synchronisation.
+This function is intended as a replacement for the system
+function `⎕EX` in tools that manage code. It removes an item from the workspace and also deletes the corresponding source file.
+
+If you manually `⎕EX` or `)ERASE` items, you can subsequently call Expunge to maintain synchronisation.
 
 #### Arguments
 

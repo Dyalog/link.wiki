@@ -1,6 +1,6 @@
 The Link API functions are normally found in ```⎕SE.Link```. All API functions take a character
-vector or vector of vectors as a right argument, and optionally a namespace containing option values on
-the left. For more details on setting options, look below the table:
+vector or a nested vector as a right argument, and optionally a namespace containing option values on
+the left. For more details on setting options, look below the following table:
 
 ### Link API Function reference
 
@@ -12,7 +12,7 @@ Function                        | Right Argument(s) | Options                  |
  [Create](Link.Create)<sup>`]`</sup>| namespace directory | source watch [[and many more]](Link.Create) | 
  [Export](Link.Export)<sup>`]`</sup>| namespace directory | | 
  [Expunge](Link.Expunge)<sup>`]`</sup>| items               | | 
- [Fix](Link.Fix)           | source              | larg: ns name oldname                     | 
+ [Fix](Link.Fix)           | source              | namespace name oldname<sup>`⍺`</sup>                     | 
  [GetFileName](Link.GetFileName)<sup>`]`</sup>| item |        |                                           | filename 
  [GetItemName](Link.GetItemName)<sup>`]`</sup>| filename      |                                           | itemname 
  [Import](Link.Import)<sup>`]`</sup>| namespace directory | | 
@@ -22,10 +22,13 @@ Function                        | Right Argument(s) | Options                  |
 
  <sup>`]`</sup> These functions have [user command covers](#user-commands).
 
+ <sup>`⍺`</sup> The left argument to [Fix](Link.Fix) is a 3-element vector, not an option namespace.
+
+
 ### Option Namespaces
 
 API functions take a primary argument on the right which is a simple
-character vector or a vector of vectors as documented above. With the exception of [Fix](Link.Fix),
+character vector or a nested vector as documented above. With the exception of [Fix](Link.Fix),
 which takes a 3-element left argument, API functions typically accept an option namespace as
 the left argument. For example, to create a link with non-default `source` and `flatten` options,
 you would write:
@@ -47,4 +50,4 @@ specified using user command syntax. The Link.Create call above would thus be wr
 ***Specifying extensions:*** Two options require arrays identifying file extensions: `codeExtensions` and `typeExtensions`.
 For convenience, the `]Link.Create` user command accepts the *name* of a variable containing the array, 
 rather than the array values. However, in this case,
-is highly recommended to use the API function directly rather than the user command.
+it is highly recommended to use the API function directly rather than the user command.

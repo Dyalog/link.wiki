@@ -1,15 +1,25 @@
-This provides an overview of the existing links.
+This function provides details of texisting links.
 
 #### Arguments
 
-- namespace (all links in and below this will be listed)
+- namespace to look for links in (use # to list all links)
 
 #### Options
 
 - **extended** {**0**|1}
-   > Add additional columns, namely the current option settings for: case code, flatten, force extensions, force filenames, watch
+   > Request additional information
 
 #### Result
 
 - Table of links
-   > with three or eight columns: namespace reference, path of directory, number of scripts, and optionally the additional columns specified by **extended**
+   > First three columns are always:
+   - namespace reference
+   - directory name
+   - number of linked items scripts
+   > If **extended** was specified, link options settings:
+   - case code
+   - flatten
+   - force extensions
+   - force filenames
+   - watch
+   

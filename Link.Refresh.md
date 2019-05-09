@@ -1,4 +1,6 @@
-Normally, Link will synchronise your namespace and your directory, but certain changes are not tracked, for example creation of new items using `⎕FX` or assignment or `⎕NS`. Similarly, you may not have watching of namespace and/or directory turned on. In such cases, you can use this function to re-synchronise the namespace and the directory.
+If synchronisation is not enabled, or you have made changes to
+linked folders or namespaces which are not tracked (such as
+using `⎕FX`, `⎕NS`. `⎕CY` or assignment), you can use this function to re-synchronise the namespace and the directory.
 
 #### Arguments
 
@@ -17,3 +19,5 @@ Normally, Link will synchronise your namespace and your directory, but certain c
    >Note, "both" will first copy from ns to dir, and then the other way
 
 #### Result
+
+On success an empty vector, else an error message.

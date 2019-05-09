@@ -1,4 +1,7 @@
-Normally, Link takes care of naming files for you. If case codes is on (default is off), each file name will have a case code (see below). However, if you have a BeforeWrite hook, Link will prompt your hook for a file name. If so, and case codes is on, your hook may want to add a case code to the generated file name. To make this easy, use this function to append a case code to any text. Note that this function has no side-effects; it doesn't touch any file or require that a file exists with the given name.
+If case codes is on (default is off), each file name will have a case code (see below). 
+
+If you set up a *BeforeWrite* hook when creating a Link, Link will prompt your hook for a file name whenever a new source file needs
+to be created. If case coding is also enabled, the file name should be correctly case coded. The *CaseCode* function is provided to add case coding to any file name. 
 
 ### What is a "case code"?
 A reverse binary indication of the letter cases in the main part of the name, encoded in octal. For example
@@ -12,8 +15,8 @@ A reverse binary indication of the letter cases in the main part of the name, en
 
 #### Arguments
 
-- name
+- filename
 
 #### Result
 
-- name with case code
+- filename with case code
