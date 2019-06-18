@@ -124,7 +124,7 @@
   > The **typeExtensions** table specifies the default extension
   > that should be used when creating a new file to contain the
   > source for an item of a given type. 
-  
+  >
   > **typeExtensions** is a two-column matrix with numeric name class numbers in the first column
   > and corresponding file extensions in the second column.
   >
