@@ -19,6 +19,7 @@ Function                        | Right Argument(s) | Options                  |
  [List](Link.List)<sup>`]`</sup>|    [namespace]      | | 
  [Notify](Link.Notify)     | event filename oldfilename | | 
  [Refresh](Link.Refresh)<sup>`]`</sup>| namespace           | | 
+ [StripCaseCode](Link.CaseCode) | filename            |                                           | filename without case code
 
  <sup>`]`</sup> These functions have [user command covers](#user-commands).
 
