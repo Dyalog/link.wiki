@@ -13,6 +13,6 @@
    1. [Import](Link.Import)
    1. [List](Link.List)
    1. [Notify](Link.Notify)
-   1. [StripCaseCode](Link.StripCaseCode)
    1. [Refresh](Link.Refresh)
    1. [Remove](Link.Remove)
+   1. [StripCaseCode](Link.StripCaseCode)
