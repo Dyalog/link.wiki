@@ -23,7 +23,7 @@ but is designed to support the use of tools like Git or Subversion to manage the
 **Installation:** 
 *Link* is implemented as a set of APL functions which are loaded into a session namespace
 (```⎕SE.Link```) when Dyalog APL version 17.1 or later is started with a default session file. For instructions on installing 
-and using Link with version 17.0, or a more recent interpreter with a non-standard session file,
+and using Link with version 17.0 Unicode, or a more recent interpreter with a non-standard session file,
 please read the [installation instructions](https://github.com/Dyalog/link/blob/master/StartupSession/Link/Install/README.md).
 
 **Usage:**
