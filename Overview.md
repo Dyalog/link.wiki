@@ -30,7 +30,7 @@ Assuming that the directory /tmp/stats is empty or does not exist, we can now li
 namespace to it using the [`Link.Create`](Link.Create) API function, or as in this case using
 the user command with the same name:
 ```apl
-      ]LINK.Create stats /tmp/stats
+      ]LINK.Create stats /tmp/stats -source=ns
 Linked: #.stats ←→ C:\tmp\stats
 ```
 The double arrow `←→` in the output indicates that bi-directional synchronisation is active.
@@ -43,7 +43,7 @@ We can verify that the three expected files have been created:
 ### Start or Resume Work based on a Directory
 
 Once the directory exists and contains our source code, we can start work in an APL session using exactly the same
-command as we used to create the directory. This time (so long
+command as we used to create the directory, but there's no need to specify the source since `dir` is the default. This time (so long
 as the target namespace does not exist in the active
 workspace), the directory is used as the source:
 
