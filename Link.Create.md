@@ -47,12 +47,9 @@
   > Unless **forceFilenames** is set, Link will write updates to the same file that an item was loaded from,
   > even though the file name does not match the item name.
 
-- **source**	{ns|dir|**both**}  
+- **source**	{ns|**dir**|both}  
   > Whether to consider the ns or dir as the source. 
-  > Defaults to `both`, but must be specified if
-  > - The namespace is `#`
-  > - Both sides are non-empty
-  > - The `flatten` option is set
+  > Defaults to `dir`
 
   > Note: "both" will first copy from ns to dir, and then the other way
 
