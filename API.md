@@ -6,7 +6,7 @@ the left. For more details on setting options, look below the following table:
 
 Function                        | Right Argument(s) | Options                  | Result 
 --------------------------------|---------------------|--------------------------|-------
- [Add](Link.Add)<sup>`]`</sup>  | items               | filename | 
+ [Add](Link.Add)<sup>`]`</sup>  | items               | filename all | 
  [Break](Link.Break)<sup>`]`</sup>| namespace           | | 
  [CaseCode](Link.CaseCode) | filename            |                                           | case-coded filename 
  [Create](Link.Create)<sup>`]`</sup>| namespace directory | source watch [[and many more]](Link.Create) | 
@@ -16,7 +16,7 @@ Function                        | Right Argument(s) | Options                  |
  [GetFileName](Link.GetFileName)<sup>`]`</sup>| item |        |                                           | filename 
  [GetItemName](Link.GetItemName)<sup>`]`</sup>| filename      |                                           | itemname 
  [Import](Link.Import)<sup>`]`</sup>| namespace directory | | 
- [List](Link.List)<sup>`]`</sup>|    [namespace]      | | 
+ [List](Link.List)<sup>`]`</sup>|    [namespace]      | extended | 
  [Notify](Link.Notify)     | event filename oldfilename | | 
  [Refresh](Link.Refresh)<sup>`]`</sup>| namespace           | | 
  [StripCaseCode](Link.CaseCode) | filename            |                                           | filename without case code
