@@ -2,7 +2,7 @@
 #### Arguments
 
 - **namespace** name of, or reference to a namespace
-- **directory** name of a file system directory
+- **directory** name of a file system directory (without trailing slash or backslash — the plan is to let these indicate that the directory name is to be inferred from the namespace name)
 
 #### Result
 
