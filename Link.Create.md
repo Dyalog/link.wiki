@@ -40,7 +40,7 @@
 
 - **forceFilenames** (default off) force correct filenames
   > If enabled, file names will be adjusted so that they match the item name, when an item is defined 
-  > in the workspace from an external file, so that the file extension accurately reflects the name of the item.
+  > in the workspace from an external file, so that the filename accurately reflects the name of the item.
   >
   > Note that by default, although Link will always create files with the same name as items added to the
   > active workspace, it will not insist that file names match item names when importing items from a directory.
