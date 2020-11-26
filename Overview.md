@@ -1,15 +1,13 @@
 As described on the [Home](Home) page, each link maps a namespace in the active workspace to a file directory. If the directory
-has sub-directories, similarly named sub-namespaces will be exist in the workspace. Each file within the directory structure maps to a single 
+has sub-directories, similarly (less any CaseCode) named sub-namespaces will be created in the workspace. Each file within the directory structure maps to a single 
 named item (variable, function, operator, scripted namespace or class). Depending on which synchronisation options have been
 selected, Link will synchronise changes in none, one or both directions.
 
 ### Creating Links
 
 Links are created using [`Link.Create`](Link.Create), or the corresponding user command `]LINK.Create`.
-Both of these take two arguments: the name of a namespace and the corresponding directory 
-that it should be linked to. So long as there is only content in either the namespace or
-the directory (or neither), pre-existing content will be replicated on the other side of the link,
-and all available synchronisation will be enabled depending on the platform.
+Both of these take two arguments: the name of a namespace and the corresponding directory. So long as there is only content in either the namespace or
+the directory (or neither), pre-existing content will be replicated on the other side of the link. Synchronisation will also be enabled, to the extent that the platform permits.
 
 If both the namspace and the directory have pre-existing content, the `source` option 
 *must* be specified as one of `ns`, `dir`, or `none`, and content will be copied in one direction,
