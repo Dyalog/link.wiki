@@ -1,5 +1,5 @@
 As described on the [Home](Home) page, each link maps a namespace in the active workspace to a file directory. If the directory
-has sub-directories, similarly (less any CaseCode) named sub-namespaces will be created in the workspace. Each file within the directory structure maps to a single 
+has sub-directories, similarly (less any [case code](../Link.CaseCode#what-is-a-case-code)) named sub-namespaces will be created in the workspace. Each file within the directory structure maps to a single 
 named item (variable, function, operator, scripted namespace or class). Depending on which synchronisation options have been
 selected, Link will synchronise changes in none, one or both directions.
 
