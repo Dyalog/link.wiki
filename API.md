@@ -1,3 +1,5 @@
+NOTE: This is the documentation for Link 2.0, which is distrubuted with Dyalog APL versions 17.1 and 18.0. If you are looking for documentation for Link version 3.0 it is [available separately](https://dyalog.github.io/link). If you are using version 18.0 and just getting started with Link, installing version 3.0 is highly recommended.
+
 The Link API functions are normally found in ```⎕SE.Link```. All API functions take a character
 vector or a nested vector as a right argument, and optionally a namespace containing option values on
 the left. For more details on setting options, look below the following table:
